@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 | Krypton Squad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --stranger-red: #db202c;
+            --dark-void: #050000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-void);
+            background: radial-gradient(circle, #1a0000 0%, #050000 100%);
+            color: #eee;
+            font-family: 'Courier Prime', monospace;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none; }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue';
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--stranger-red);
+            letter-spacing: 12px;
+            line-height: 1;
+            animation: flicker 3s infinite;
+        }
+
+        .year-sub {
+            font-family: 'Bebas Neue';
+            font-size: clamp(5rem, 15vw, 8rem);
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--stranger-red);
+            letter-spacing: 15px;
+            display: block;
+            margin-top: -10px;
+        }
+
+        /* Centered Message Box - Stays Static */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid var(--stranger-red);
+            border-bottom: 1px solid var(--stranger-red);
+            padding: 30px;
+            margin: 30px auto;
+            font-size: 1rem;
+            line-height: 1.8;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button {
+            background: transparent;
+            border: 2px solid var(--stranger-red);
+            color: var(--stranger-red);
+            padding: 15px 40px;
+            font-family: 'Bebas Neue';
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: var(--stranger-red);
+            color: white;
+            box-shadow: 0 0 20px var(--stranger-red);
+        }
+
+        .countries {
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #777;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Modal for Names */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 100;
+            padding: 10vh 5vw;
+            overflow-y: auto;
+        }
+
+        .homie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .homie-card {
+            border: 1px solid #333;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            transition: 0.2s;
+            cursor: default; /* Changed cursor since it's no longer clickable */
+        }
+
+        /* Hover effect still exists for coolness */
+        .homie-card:hover {
+            border-color: var(--stranger-red);
+            color: white;
+            background: rgba(219, 32, 44, 0.1);
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 30px; right: 40px;
+            color: var(--stranger-red);
+            font-family: 'Bebas Neue';
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .highlight { color: var(--stranger-red); font-weight: bold; }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.5; }
+        }
+
+        @media (max-width: 768px) {
+            .homie-grid { grid-template-columns: repeat(2, 1fr); }
+            .message-box { font-size: 0.9rem; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="festivalCanvas"></canvas>
+
+    <div class="main-container">
+        <h1>HAPPY NEW YEAR</h1>
+        <span class="year-sub">2026</span>
+
+        <div class="message-box">
+            MY DEAREST <br><br>
+            Stepping into 2026 and honestly… I feel lucky fr. Making this international GC was cool, but meeting you guys was the blessing. I genuinely love y’all. When you’re offline, the GC feels lowkey empty and I miss the vibe W YALL! I promise to support you in every way I can. One day, <span class="highlight">In Shaa Allah,</span> we meet. Till then stay safe, stay happy,  HAPPY NEW YEAR <span class="highlight">KRYPTON HOMIES!</span>
+            <br><br>
+            <span class="highlight">ZUBAYER UTSHO</span>
+        </div>
+
+        <button class="cta-button" onclick="openModal()">HOMIES NAME</button>
+
+        <div class="countries">
+            India • Bangladesh • Nepal • Philippines • UAE • Saudi Arab • Kenya • SA • Hungary • Canada • America • Australia • Finland • Italy
+        </div>
+    </div>
+
+    <div id="homieModal" class="modal">
+        <div class="close-btn" onclick="closeModal()">CLOSE [X]</div>
+        <h2 style="text-align:center; font-family:'Bebas Neue'; color:var(--stranger-red); font-size: 3.5rem; margin-bottom:40px;">THE SQUAD</h2>
+        <div class="homie-grid" id="grid"></div>
+    </div>
+
+    <script>
+        const names = [
+            "Sneha", "Moon", "Sofiya", "Minnie", "Yvie", "Irina", "Tanie",
+            "Lisa", "Nelly", "Lia", "Sheneza", "Nadia", "Mehek", "Muffin", "Prity", "Naomi",
+            "Lucy", "Mariah", "Nimo", "Luke", "Stromi", "Hannah", "Oliveri", "Mardiya", "Chris",
+            "Emily", "Kris", "Shinobu", "Hu", "Neto", "Kaye", "Ri", "Uni", "Aru", "Chelsea", "Issac", "Tiane", "Tramzy", "Zell",
+            "Yumi", "Cute Ko", "Amane", "Burt", "Suli", "Aury", "Sheki", "Jazzy", "Adri", "Ella", "Em", "Mooniee", "Mocca", "Zallia",
+            "Lex", "Lexine", "Avoy", "Kiki", "Kathryne", "Jay", "Gelaica", "Daisy", "Ak", "Jed", "Ana", "Jillianne", "Jojo", "Mavuika", "Ela", "Maria", "Rain"
+        ];
+
+        const grid = document.getElementById('grid');
+        names.forEach(name => {
+            const div = document.createElement('div');
+            div.className = 'homie-card';
+            div.innerText = name;
+            grid.appendChild(div);
+        });
+
+        function openModal() { document.getElementById('homieModal').style.display = 'block'; }
+        function closeModal() { document.getElementById('homieModal').style.display = 'none'; }
+
+        // --- Elegant Snowfall Animation ---
+        const canvas = document.getElementById('festivalCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    speed: Math.random() * 0.5 + 0.2,
+                    size: Math.random() * 2
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                p.y += p.speed;
+                if (p.y > canvas.height) p.y = -5;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init(); animate();
+    </script>
+</body>
+</html>
